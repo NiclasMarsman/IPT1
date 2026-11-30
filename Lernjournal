@@ -306,8 +306,12 @@ Ein Mitschüler hat mein Programm mit den Mengen 0,3 und 5 getestet. Die Ergebni
 
 --------------------------------------------------------------------------------------------------------
 
+LS8
 
-
+Das bisherige Mensa-Programm verarbeitet eine Artikelposition.
+Der Benutzer gibt die gewünschte Menge ein. 
+Anschliessend wird geprüft, ob die Menge gültig ist. 
+Je nach Menge wird ein Rabatt berechnet.
 
 
 
