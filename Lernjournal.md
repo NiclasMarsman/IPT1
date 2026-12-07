@@ -317,8 +317,32 @@ Je nach Menge wird ein Rabatt berechnet.
 Ich habe nun die Do-While Schleife in das bestehende Mensa Programm hinzugefügt.
 Ausserdem habe ich Ettiketten ergenzt.
 
+---------------------------------------------------------------------------------------------------------
+
+LS09
+
+Wenn ich bei der Menge «abc» eingebe, stürzt das Programm ab. Eigentlich sollte eine Fehlermeldung kommen und ich sollte die Menge nochmals eingeben können. Das muss ich noch verbessern.
 
 
+Etikettenfehler
+
+i    Bedingung i < 4    Ausgabe
+1    true               Etikett 1
+2    true               Etikett 2
+3    true               Etikett 3
+4    false              Keine Ausgabe
+
+Es werden nur drei Etiketten ausgegeben, weil 4 nicht kleiner als 4 ist. Wenn ich i < menge zu i <= menge ändere, werden alle vier Etiketten ausgegeben.
 
 
+PAP:
+Bei der Mengeneingabe geht der PAP zurück zur Eingabe, wenn die Menge kleiner als 1 ist. Im C#-Code passiert das mit der do-while-Schleife.
 
+Bei der Etikettenausgabe beginnt i bei 1 und wird nach jedem Etikett um 1 erhöht. Die Bedingung ist i <= menge, damit auch das letzte Etikett ausgegeben wird.
+
+
+Mensa Programm:
+Ich habe die do-while-Schleife eingebaut, damit die Menge bei einer Eingabe unter 1 nochmals abgefragt wird. Mit der for-Schleife wird für jedes Produkt ein nummeriertes Etikett ausgegeben. Die Rabattberechnung findet erst nach einer gültigen Mengeneingabe statt. Bei 1–2 Produkten gibt es keinen Rabatt, bei 3–4 Produkten 10 % und ab 5 Produkten 20 %.
+
+
+Die aktuelle Version funktioniert. Bei der Etikettenausgabe wurde i < menge zu i <= menge geändert. Als Nächstes möchte ich ungültige Buchstabeneingaben abfangen.
