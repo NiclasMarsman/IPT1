@@ -141,8 +141,7 @@ Zwischenergebnis: 6.- , 10.-
 Artikelname, Menge und Gesamtpreis anzeigen: 
 3x Wasser = 6 Franken, 2x Sandwich = 10 Franken
 
-
-Fremdtest:
+### Fremdtest
 -
 
 ----------------------------------------------------------------------------------------------------------
