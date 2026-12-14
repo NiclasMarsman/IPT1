@@ -351,3 +351,8 @@ Ich habe die do-while-Schleife eingebaut, damit die Menge bei einer Eingabe unte
 --
 
 Die aktuelle Version funktioniert. Bei der Etikettenausgabe wurde i < menge zu i <= menge geändert. Als Nächstes möchte ich ungültige Buchstabeneingaben abfangen.
+
+
+-----------------------------------------------------------------------------------------------------------
+
+## LS10
