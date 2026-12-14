@@ -29,7 +29,7 @@ Exit-Ticket LS1
 
 ----------------------------------------------------------------------------------------------------------
 
-LS2:
+## LS2:
 
 1. Unterschied Git und GitHub:
 Git verwaltet Änderungen hingegen GitHub Projekte online Speichert.
@@ -55,10 +55,10 @@ Bedeutung: Eine Anfrage, eigene Änderungen in einen anderen Branch, meistens ma
 Was ist genau der Unterschied zwischen git add, git commit und git push? 
 
 -----------------------------------------------------------------------------------------------------------
-LS3
+## LS3
 -
 -----------------------------------------------------------------------------------------------------------
-LS4
+## LS4
 
 Praxisfall:
 Problem: In der Mensa wird der gesamt Preis von Hand berechnet. Dabei können immer wieder Fehler passieren.
@@ -147,7 +147,7 @@ Fremdtest:
 
 ----------------------------------------------------------------------------------------------------------
 
-LS5
+## LS5
 
 Mensa Programm Codeieren in VS code
 
@@ -201,7 +201,7 @@ Console.WriteLine("Die Summe ist: " + result);
 
 -----------------------------------------------------------------------------------------------------------
 
-LS6
+## LS6
 
 LS5 Programm:
 Unser bisheriges Programm liest den Artikelnamen, den Einzelpreis und die Menge.
@@ -306,7 +306,7 @@ Ein Mitschüler hat mein Programm mit den Mengen 0,3 und 5 getestet. Die Ergebni
 
 --------------------------------------------------------------------------------------------------------
 
-LS8
+## LS8
 
 Das bisherige Mensa-Programm verarbeitet eine Artikelposition.
 Der Benutzer gibt die gewünschte Menge ein. 
@@ -319,7 +319,7 @@ Ausserdem habe ich Ettiketten ergenzt.
 
 ---------------------------------------------------------------------------------------------------------
 
-LS09
+## LS09
 
 Wenn ich bei der Menge «abc» eingebe, stürzt das Programm ab. Eigentlich sollte eine Fehlermeldung kommen und ich sollte die Menge nochmals eingeben können. Das muss ich noch verbessern.
 
