@@ -1,7 +1,7 @@
 
 ICT-Courses
 
-# LS1:
+## LS1:
 
 Link zu Skratch: https://scratch.mit.edu/projects/editor/?tutorial=getStarted
 
