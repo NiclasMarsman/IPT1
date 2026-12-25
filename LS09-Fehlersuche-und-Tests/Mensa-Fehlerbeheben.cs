@@ -49,3 +49,5 @@ for (int i = 1; i <= amount; i++)
 {
     Console.WriteLine("Etikett " + i + ": " + name);
 }
+
+

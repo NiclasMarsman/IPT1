@@ -1,7 +1,7 @@
 
 ICT-Courses
 
-LS1:
+## LS1:
 
 Link zu Skratch: https://scratch.mit.edu/projects/editor/?tutorial=getStarted
 
@@ -29,7 +29,7 @@ Exit-Ticket LS1
 
 ----------------------------------------------------------------------------------------------------------
 
-LS2:
+## LS2:
 
 1. Unterschied Git und GitHub:
 Git verwaltet Änderungen hingegen GitHub Projekte online Speichert.
@@ -55,10 +55,10 @@ Bedeutung: Eine Anfrage, eigene Änderungen in einen anderen Branch, meistens ma
 Was ist genau der Unterschied zwischen git add, git commit und git push? 
 
 -----------------------------------------------------------------------------------------------------------
-LS3
+## LS3
 -
 -----------------------------------------------------------------------------------------------------------
-LS4
+## LS4
 
 Praxisfall:
 Problem: In der Mensa wird der gesamt Preis von Hand berechnet. Dabei können immer wieder Fehler passieren.
@@ -141,13 +141,12 @@ Zwischenergebnis: 6.- , 10.-
 Artikelname, Menge und Gesamtpreis anzeigen: 
 3x Wasser = 6 Franken, 2x Sandwich = 10 Franken
 
-
-Fremdtest:
+### Fremdtest
 -
 
 ----------------------------------------------------------------------------------------------------------
 
-LS5
+## LS5
 
 Mensa Programm Codeieren in VS code
 
@@ -201,7 +200,7 @@ Console.WriteLine("Die Summe ist: " + result);
 
 -----------------------------------------------------------------------------------------------------------
 
-LS6
+## LS6
 
 LS5 Programm:
 Unser bisheriges Programm liest den Artikelnamen, den Einzelpreis und die Menge.
@@ -306,7 +305,7 @@ Ein Mitschüler hat mein Programm mit den Mengen 0,3 und 5 getestet. Die Ergebni
 
 --------------------------------------------------------------------------------------------------------
 
-LS8
+## LS8
 
 Das bisherige Mensa-Programm verarbeitet eine Artikelposition.
 Der Benutzer gibt die gewünschte Menge ein. 
@@ -319,10 +318,11 @@ Ausserdem habe ich Ettiketten ergenzt.
 
 ---------------------------------------------------------------------------------------------------------
 
-LS09
+## LS09
 
 Wenn ich bei der Menge «abc» eingebe, stürzt das Programm ab. Eigentlich sollte eine Fehlermeldung kommen und ich sollte die Menge nochmals eingeben können. Das muss ich noch verbessern.
 
+--
 
 Etikettenfehler
 
@@ -334,15 +334,167 @@ i    Bedingung i < 4    Ausgabe
 
 Es werden nur drei Etiketten ausgegeben, weil 4 nicht kleiner als 4 ist. Wenn ich i < menge zu i <= menge ändere, werden alle vier Etiketten ausgegeben.
 
+--
 
 PAP:
 Bei der Mengeneingabe geht der PAP zurück zur Eingabe, wenn die Menge kleiner als 1 ist. Im C#-Code passiert das mit der do-while-Schleife.
 
+--
+
 Bei der Etikettenausgabe beginnt i bei 1 und wird nach jedem Etikett um 1 erhöht. Die Bedingung ist i <= menge, damit auch das letzte Etikett ausgegeben wird.
 
+--
 
 Mensa Programm:
 Ich habe die do-while-Schleife eingebaut, damit die Menge bei einer Eingabe unter 1 nochmals abgefragt wird. Mit der for-Schleife wird für jedes Produkt ein nummeriertes Etikett ausgegeben. Die Rabattberechnung findet erst nach einer gültigen Mengeneingabe statt. Bei 1–2 Produkten gibt es keinen Rabatt, bei 3–4 Produkten 10 % und ab 5 Produkten 20 %.
 
+--
 
 Die aktuelle Version funktioniert. Bei der Etikettenausgabe wurde i < menge zu i <= menge geändert. Als Nächstes möchte ich ungültige Buchstabeneingaben abfangen.
+
+
+-----------------------------------------------------------------------------------------------------------
+
+## LS10
+
+### Auftrag
+
+Bei dieser Aufgabe muss ich bei einem bestehenden Programm die Fehler suchen und diese mit Hilfe vom Debugger beheben. Danach muss ich noch den PAP anpassen und alles nochmals testen.
+
+### Testfälle
+
+| Eingabe | Soll |
+|---|---|
+| -1 Tag | Fehlermeldung |
+| 1 Tag | CHF 0.00 |
+| 6 Tage | CHF 0.00 |
+| 7 Tage | CHF 0.00 |
+| 8 Tage | CHF 0.75 |
+| 10 Tage | CHF 2.25 |
+| 30 Tage | CHF 10.00 |
+| Menü 3 | Fehlermeldung |
+| Menü 0 | Programm beendet |
+
+Ich habe extra 6, 7 und 8 Tage genommen um zu schauen ab wann man bezahlen muss. Bei 30 Tagen möchte ich schauen ob die maximale Gebühr stimmt
+
+### Programmablauf
+
+Am Anfang kann man zwischen 1 und 0 auswählen. Wenn man 1 eingibt kann man die Anzahl Tage eingeben und danach wird der Preis berechnet. Durch die while Schleife kommt man dann wieder zurück ins Menü.
+
+Wenn man 0 eingibt wird weiter auf false gesetzt und das Programm beendet.
+
+### Vermutungen
+
+- Ich denke es wird ein Tag zu viel verrechnet da nur 6 Tage abgezogen werden.
+- Bei der maximalen Gebühr wird geschaut ob es mehr als 10 Franken sind aber danach wird der Wert auf 12 gesetzt.
+
+### Debugger
+
+Den ersten Breakpoint setze ich in der Zeile 16 bei if (auswahl == 0).
+
+Wenn ich 1 eingebe sollte die Variable auswahl den Wert 1 haben und beim else if weitergehen.
+
+- F9 Breakpoint setzen
+- F5 Programm starten
+- F10 einen Schritt weiter
+
+### Fehler 1
+
+Bei 7 Tagen werden laut Code schon 75 Rappen verrechnet obwohl diese noch kostenlos sein sollten.
+
+Breakpoint bei Zeile 33 und 35
+
+- tage = 7
+- zusatztage = 1
+- gebuehr = 0.75
+
+Das Problem ist das nur 6 Tage abgezogen werden.
+
+Vorher:
+if (tage >= 7)
+{
+zusatztage = tage - 6;
+}
+
+Nachher:
+if (tage > 7)
+{   
+zusatztage = tage - 7;
+}
+
+Jetzt sollten bei 7 Tagen keine Kosten mehr entstehen.
+
+![Debugger 1](LS10_Debugger_1.png)
+
+Hier überprüfe ich wie viele Zusatztage berechnet werden.
+
+### Fehler 2
+
+Bei 30 Tagen kommt man laut dem ursprünglichen Code auf 12 Franken anstatt 10 Franken.
+
+Breakpoint bei Zeile 38 und 40
+
+- tage = 30
+- zusatztage = 24
+- gebuehr = 18
+
+Das Programm schaut zwar ob die Gebühr über 10 Franken ist, setzt sie dann aber auf 12 Franken
+
+Vorher:
+
+gebuehr = 12m;
+
+Nachher:
+
+gebuehr = 10m;
+
+Somit sollte man maximal 10 Franken bezahlen müssen.
+
+![Debugger 2](LS10_Debugger_2.png)
+
+Hier überprüfe ich wie sich die Gebühr nach der if Bedingung verändert.
+
+### Soll-PAP
+
+Beim PAP muss ich eigentlich die gleichen Sachen ändern wie im Code.
+
+- Bei der ersten Bedingung > statt >=
+- 7 Tage abziehen anstatt 6
+- Maximale Gebühr von 12 auf 10 ändern
+
+Die Menüschleife kann ich so lassen da diese bereits funktioniert.
+
+### Nachtest
+
+| Eingabe | Soll | Ist |
+|---|---|---|
+| -1 Tag | Fehlermeldung | |
+| 1 Tag | CHF 0.00 | |
+| 6 Tage | CHF 0.00 | |
+| 7 Tage | CHF 0.00 | |
+| 8 Tage | CHF 0.75 | |
+| 10 Tage | CHF 2.25 | |
+| 30 Tage | CHF 10.00 | |
+| Menü 3 | Fehlermeldung | |
+| Menü 0 | Programm beendet | |
+
+Zusätzlich teste ich noch mehrere Berechnungen hintereinander um zu schauen ob die alten Werte wieder zurückgesetzt werden.
+
+### PAP Abgleich
+
+1. Bei 7 Tagen werden keine Zusatztage berechnet. Es werden 0 Franken ausgegeben und danach kommt man wieder ins Menü.
+
+2. Bei 30 Tagen werden 7 Tage abgezogen. Die restlichen 23 Tage kosten eigentlich 17.25 Franken. Da dies aber über 10 Franken ist wird der Preis auf 10 Franken gesetzt. Danach kommt man wieder ins Menü.
+
+### Reflexion
+
+Ich finde den Debugger vorallem praktisch weil man direkt schauen kann welchen Wert eine Variable hat. So kann man auch einfacher herausfinden bei welcher Zeile etwas falsch läuft.
+
+Beim nächsten mal würde ich direkt die Grenzwerte testen da man dort schnell einen Fehler machen kann
+
+### Git
+
+Commit: LS10 Fehler behoben und PAP angepasst
+
+Commit-ID:
+
