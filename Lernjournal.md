@@ -356,3 +356,50 @@ Die aktuelle Version funktioniert. Bei der Etikettenausgabe wurde i < menge zu i
 -----------------------------------------------------------------------------------------------------------
 
 ## LS10
+
+# Aufgabe
+
+Bei dieser Aufgabe muss ich ein bestehendes Programm für eine Bibliothek überprüfen und die Fehler mithilfe des Debuggers finden und beheben.
+
+# Testfälle
+
+| Eingabe | Erwartetes Ergebnis |
+|---|---|
+| -1 Tag | Fehlermeldung |
+| 0 Tage | Gültigkeit überprüfen |
+| 1 Tag | Kostenlos |
+| 6 Tage | Kostenlos |
+| 7 Tage | Grenze überprüfen |
+| 8 Tage | Gebühr überprüfen |
+| 30 Tage | Maximale Gebühr überprüfen |
+| Menü 3 | Fehlermeldung |
+| Menü 0 | Programm beenden |
+
+Ich habe bewusst 6, 7 und 8 Tage gewählt, da bei solchen Grenzwerten schnell Fehler passieren können. Mit 30 Tagen möchte ich überprüfen, ob die maximale Gebühr eingehalten wird.
+
+# Programmablauf
+
+Am Anfang wird das Menü angezeigt. Mit 1 kann man die Gebühr berechnen und mit 0 das Programm beenden. Bei einer anderen Zahl kommt eine Fehlermeldung.
+
+Wenn man 1 eingibt, muss man die Anzahl der Ausleihtage eingeben. Danach werden die zusätzlichen Tage und die Kosten berechnet. Durch die while-Schleife kommt man anschliessend wieder ins Menü.
+
+# Vermutungen
+
+Beim Durchlesen des Codes sind mir zwei Sachen aufgefallen.
+
+- Bei den Zusatztagen werden nur 6 Tage abgezogen. Hier könnte ein Tag zu viel verrechnet werden.
+- Wenn die Gebühr über 10 Franken liegt, wird sie auf 12 Franken gesetzt. Das erscheint mir etwas unlogisch.
+
+# Debugger
+
+Den ersten Breakpoint setze ich in Zeile 16 bei `if (auswahl == 0)`. So kann ich schauen, welchen Wert die Variable auswahl hat und wo das Programm weiterläuft.
+
+Folgende Tastenkombinationen brauche ich dafür:
+
+- F9: Breakpoint setzen
+- F5: Programm starten
+- F10: Einen Schritt weitergehen
+
+# Weiteres Vorgehen
+
+Als Nächstes überprüfe ich meine Vermutungen mit dem Debugger. Danach korrigiere ich die Fehler und passe den PAP entsprechend an. Zum Schluss teste ich nochmals alle Testfälle und speichere die Änderungen mit Git.
