@@ -357,8 +357,6 @@ Die aktuelle Version funktioniert. Bei der Etikettenausgabe wurde i < menge zu i
 
 ## LS10
 
-### LS10 – Bibliotheksabrechnung
-
 ### Auftrag
 
 Bei dieser Aufgabe muss ich bei einem bestehenden Programm die Fehler suchen und diese mit Hilfe vom Debugger beheben. Danach muss ich noch den PAP anpassen und alles nochmals testen.
