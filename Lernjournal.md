@@ -411,18 +411,16 @@ Breakpoint bei Zeile 33 und 35
 Das Problem ist das nur 6 Tage abgezogen werden.
 
 Vorher:
-
-    if (tage >= 7)
-    {
-        zusatztage = tage - 6;
-    }
+if (tage >= 7)
+{
+zusatztage = tage - 6;
+}
 
 Nachher:
-
-    if (tage > 7)
-    {
-        zusatztage = tage - 7;
-    }
+if (tage > 7)
+{   
+zusatztage = tage - 7;
+}
 
 Jetzt sollten bei 7 Tagen keine Kosten mehr entstehen.
 
@@ -444,11 +442,11 @@ Das Programm schaut zwar ob die Gebühr über 10 Franken ist, setzt sie dann abe
 
 Vorher:
 
-    gebuehr = 12m;
+gebuehr = 12m;
 
 Nachher:
 
-    gebuehr = 10m;
+gebuehr = 10m;
 
 Somit sollte man maximal 10 Franken bezahlen müssen.
 
